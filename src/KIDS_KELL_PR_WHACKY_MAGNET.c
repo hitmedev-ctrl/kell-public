@@ -25,7 +25,7 @@
 
 #define _WIN32_WINNT 0x0A00
 #define WIN32_LEAN_AND_MEAN
-#include <windows.h>
+#include "kell_time.h"
 #include <stdint.h>
 #include <stdbool.h>
 #include <stdio.h>
@@ -400,7 +400,7 @@ int main(int argc, char **argv) {
 
     /* Enumerate .lean files in scan_dir (sorted deterministically!) */
     char pattern[512];
-    snprintf(pattern, sizeof(pattern), "%s\\*.lean", scan_dir);
+    snprintf(pattern, sizeof(pattern), "%s/*.lean", scan_dir);
     WIN32_FIND_DATAA fd;
     HANDLE hf = FindFirstFileA(pattern, &fd);
     uint32_t n_files = 0;
@@ -432,7 +432,7 @@ int main(int argc, char **argv) {
     QueryPerformanceCounter(&t0);
     for (uint32_t fi = 0; fi < n_files; ++fi) {
         char fpath[1024];
-        snprintf(fpath, sizeof(fpath), "%.512s\\%.63s", scan_dir, g_file_names[fi]);
+        snprintf(fpath, sizeof(fpath), "%.512s/%.63s", scan_dir, g_file_names[fi]);
         FILE *f = fopen(fpath, "rb");
         if (!f) continue;
         size_t nr = fread(g_file_buf, 1u, MAX_FILE_BYTES, f);
@@ -457,7 +457,7 @@ int main(int argc, char **argv) {
     uint64_t total_bytes = 0;
     for (uint32_t fi = 0; fi < n_files; ++fi) {
         char fpath[1024];
-        snprintf(fpath, sizeof(fpath), "%.512s\\%.63s", scan_dir, g_file_names[fi]);
+        snprintf(fpath, sizeof(fpath), "%.512s/%.63s", scan_dir, g_file_names[fi]);
         FILE *f = fopen(fpath, "rb");
         if (!f) continue;
         size_t nr = fread(g_file_buf, 1u, MAX_FILE_BYTES, f);
